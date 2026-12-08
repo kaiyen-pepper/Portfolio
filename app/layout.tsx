@@ -3,9 +3,15 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site-config";
 
+const isProduction = process.env.VERCEL_ENV === "production";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Portfolio",
+  robots: {
+    index: isProduction,
+    follow: isProduction,
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
