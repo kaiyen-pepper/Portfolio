@@ -1,5 +1,11 @@
 # Portfolio build specification
 
+## Task status
+
+- **Task 3 — Outline and relationship review:** Complete and reviewed. Decisions and review notes are recorded in `task3-review.md` and the Task 4 approval checklist below.
+- **Task 4 — Design decisions:** Complete and reviewed. The approved design decisions and remaining deferred thesis wording are recorded in the Task 4 approval checklist below.
+- **Task 6 — GitHub workflow:** Complete and reviewed. The owner confirmed that the required CI checks, secret scanning availability/status, and no-push workflow are in place. Required CI checks are confirmed for the protected `main` branch.
+
 ## Fixed stack and boundaries
 
 - Static Next.js output, TypeScript, Tailwind CSS, deployed on Vercel.
