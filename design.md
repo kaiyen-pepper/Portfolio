@@ -203,6 +203,6 @@ No trigger, reasoning, lessons, dates, role, or other non-schema fields are publ
 
 ## 11. Questions for me
 
-1. The records currently mark the supplied edges approved. Confirm those edge approvals and the resulting branch groupings before implementation; use the structural grouping described in `task3-review.md` where containment is not represented by an edge.
+1. Task 3 outline groupings and containment decisions are recorded in `task3-review.md`. The node and edge records were unavailable during that review, so verify individual edge approvals and exact endpoints against those records before implementation; use outline structure for containment, which the current edge kinds cannot encode.
 
-**Task 4 approval checklist:** The headline, newest-first Canopy order, Poppins heading style, and editorial stack are approved. To close Task 4, review and approve the edge records and resulting branch groupings, confirm TARS placement and the visible-versus-collapsed tree, and supply or defer the ending thesis line. Keep all node slot content limited to `title`, `one_line`, `status`, `result`, and `source`; `permissions` remains a private publication gate.
+**Task 4 approval checklist:** The headline, newest-first Canopy order, Poppins heading style, editorial stack, and Task 3 outline groupings are approved. To close Task 4, confirm TARS placement and the visible-versus-collapsed tree, and supply or defer the ending thesis line. Verify individual edge approvals and endpoints against the Task 3 records before implementation. Keep all node slot content limited to `title`, `one_line`, `status`, `result`, and `source`; `permissions` remains a private publication gate.
