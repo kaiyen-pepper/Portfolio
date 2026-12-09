@@ -169,11 +169,24 @@ Each PR should be independently reviewable, built from approved inputs, and cont
 - **Plain-list fallback:** every node is reachable in a semantic list exactly once, with title, summary, status, result, and source. Relationships refer back to those same entries. This fallback remains usable if enhanced tree/relationship interactions fail.
 - **Contrast:** use text and accent colors with sufficient contrast on their backgrounds. `design.md` lists Charcoal Ink `#0E0E0E` on Raw Silk `#F9F6F2` at about 18.3:1, Rust Hearth `#892500` at about 8.7:1, and Muted `#5C5149` at about 7.0:1; avoid Guide Stone `#868686` for normal text (about 3.6:1). Status must be text, not color alone.
 
-## Questions before approval
+## Final Task 5 content approval
+
+**Approved by the portfolio owner on 2026-12-08 for Task 5 implementation:** use the following six Task 3 node records as the case-study content set for now:
+
+- `adaptive-calendar-scheduler` — Adaptive Calendar Scheduler
+- `missa-events-director` — MISSA Events Director
+- `missa-website-redesign-and-development` — MISSA website redesign and development
+- `missa-cybersecurity-awareness-fair-csaf` — MISSA Cybersecurity & Awareness Fair (CSAF)
+- `meal-prep` — Meal Prep
+- `claude-101-and-ai-fluency-certifications` — Claude 101 and AI Fluency certifications
+
+This approval settles the Task 5 case-study selection. Implement one MDX case study and static route for each listed node. Use the approved Task 3 node and edge records as the source inputs; keep node copy within the approved `title`, `one_line`, `status`, `result`, and `source` fields, and render only approved edges. Do not add facts or copy from fields outside the approved design slots. This approval is for Task 5 implementation and does not change any source data or permission values in the Task 3 records.
+
+## Remaining decisions outside Task 5 approval
 
 1. Approve or revise the proposed edge ID convention `{from}__{kind}__{to}`, including whether `parallel` uses the same convention and how the `led_to` enum spelling maps to `led-to`.
 2. The production `SITE_URL` remains the documented `firstnamelastname.com` placeholder until domain purchase; what exact production URL should replace it after purchase?
 3. The closing thesis remains deferred as `TODO` until you provide approved wording.
-4. You approved writing about all records; which numeric or other factual claims lack evidence because of privacy, clearance, or unavailable data, so they can be omitted or marked `TODO` rather than presented as verified?
+4. For records not listed in the final Task 5 approval above, resolve any numeric or factual claims that lack evidence because of privacy, clearance, or unavailable data before considering them for publication.
 
 Writing about a record is distinct from having evidence for every claim or third-party publication clearance. Do not convert the user's broad permission to discuss records into invented evidence, a cleared permission state, or permission to expose restricted artifacts. Keep unsupported details out of public copy, retain source and permission gates, and state only claims supported by available sources.
