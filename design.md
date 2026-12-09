@@ -83,7 +83,16 @@ CANOPY [visible at top; newest projects]
   Adaptive Calendar Scheduler [visible; title / one_line / status / result / source]
   Medi-Scribe [visible; title / one_line / status / result / source]
 
-BRANCHES [middle; collapsed by default]
+BRANCHES [middle; collapsed by default; initially hidden]
+  TARS sequence branch [collapsed; primary listing]
+    TARS Robot – Real-Time Voice AI [not in Canopy; one primary listing]
+    Medi-Scribe [cross-link to Canopy listing]
+    Adaptive Calendar Scheduler [cross-link to Canopy listing]
+  HPC branch [collapsed]
+    HPC Student Assistant
+      TARS Robot – Real-Time Voice AI [cross-link to TARS branch listing; project from this role]
+      HPC documentation pipeline and public guides
+      A100 benchmarking methodology correction
   Render only edge records with approved: yes
   led_to: solid directional connector
   concept: dashed, non-directional/shared-idea connector
@@ -97,17 +106,17 @@ OLDER EXPERIENCES / ROOTS [continue downward in newest-first order]
   Unique node list; an edge may link to a node already listed
   TARS placement follows approved edges and verified ordering data
 
-MISSA TRUNK [at bottom, as explicitly requested; foundational experience]
+MISSA TRUNK [at bottom, as explicitly requested; collapsed initially]
   Approved MISSA node records [collapsed except section/root label]
   Child content uses only title / one_line / status / result / source
 
-THESIS LINE [visible ending]
-  TODO — pending user-provided/approved content; not sourced from node fields
+THESIS LINE [ending section; wording explicitly deferred]
+  TODO — add only after user supplies or approves wording; not sourced from node fields
 
 FOOTER [static interface controls]
 ```
 
-The scroll starts with the most recent projects and descends toward older, foundational experiences. The A100 benchmark appears on the lower HPC branch, not in the Canopy. The MISSA trunk remains at the bottom as directed. Use the approved relationships in `task3-edges.yaml` and the plain-list grouping in `task3-review.md`; do not infer extra edges. Preserve one primary listing of each node and use links for multiple-parent relationships. Order nodes newest-first only where verified chronology supports that order; never infer placement from dates marked TODO. Do not render `dates` or other fields absent from `content-schema.md` as public content slots. The thesis line is a required page-level exception to node slots and remains TODO until supplied/approved.
+The initial view shows the header/navigation, headline, and Canopy projects with their approved card fields. All older experience branches, including the TARS and HPC branches and the MISSA trunk, start collapsed; expand controls reveal their nested outline. TARS appears once in the TARS sequence branch; the HPC Student Assistant group links to that same entry and identifies TARS as a project from that role. Its approved sequence edges connect it to the Canopy listings for Medi-Scribe and Scheduler. Cross-links point to primary listings rather than duplicating nodes. A100 stays nested under HPC Student Assistant in the lower HPC branch, outside the Canopy. The MISSA trunk remains at the bottom. Use only approved relationships and the plain-list grouping in `task3-review.md`; do not infer extra edges. Order nodes newest-first only where verified chronology supports that order; never infer placement from dates marked TODO. Do not render `dates` or other fields absent from `content-schema.md` as public content slots. The ending thesis wording is explicitly deferred and remains TODO until supplied/approved.
 
 ## 5. Node card anatomy
 
@@ -203,6 +212,6 @@ No trigger, reasoning, lessons, dates, role, or other non-schema fields are publ
 
 ## 11. Questions for me
 
-1. Task 3 outline groupings and containment decisions are recorded in `task3-review.md`. The node and edge records were unavailable during that review, so verify individual edge approvals and exact endpoints against those records before implementation; use outline structure for containment, which the current edge kinds cannot encode.
+1. Task 3 outline groupings and containment decisions are recorded in `task3-review.md`; approved edge records and exact endpoints were checked against the Task 3 records. Use outline structure for containment, which the current edge kinds cannot encode.
 
-**Task 4 approval checklist:** The headline, newest-first Canopy order, Poppins heading style, editorial stack, and Task 3 outline groupings are approved. To close Task 4, confirm TARS placement and the visible-versus-collapsed tree, and supply or defer the ending thesis line. Verify individual edge approvals and endpoints against the Task 3 records before implementation. Keep all node slot content limited to `title`, `one_line`, `status`, `result`, and `source`; `permissions` remains a private publication gate.
+**Task 4 approval checklist — complete:** The headline, newest-first Canopy order, Poppins heading style, editorial stack, and Task 3 outline groupings are approved. TARS has one primary listing in the collapsed TARS sequence branch; the collapsed HPC Student Assistant group links to that entry. The header, headline, and Canopy start visible; older branches and the MISSA trunk start collapsed. The ending thesis wording is explicitly deferred as `TODO`. Task 3 edge approvals and endpoints were checked. Keep node slot content limited to `title`, `one_line`, `status`, `result`, and `source`; `permissions` remains a private publication gate.
