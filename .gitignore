@@ -4,4 +4,5 @@
 /next-env.d.ts
 /resume
 /.docs
+build.md
 .DS_Store

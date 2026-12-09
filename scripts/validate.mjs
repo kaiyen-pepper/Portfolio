@@ -33,10 +33,13 @@ function numericClaims(value) {
   return [...new Set(claims)];
 }
 
-export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = process.env.SITE_URL ?? placeholderUrl, production = false }) {
+export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = process.env.SITE_URL ?? placeholderUrl, production = false, requireCaseStudies = false }) {
   const errors = [];
+  const nodeIds = new Set();
   for (const [index, node] of nodes.entries()) {
     const id = typeof node.id === "string" && node.id ? node.id : `index ${index}`;
+    if (nodeIds.has(node.id)) errors.push(`Node "${id}": id must be unique.`);
+    nodeIds.add(node.id);
     const result = node.result;
     if (result == null || (typeof result === "string" && (!result.trim() || /\[x\]/i.test(result)))) {
       errors.push(`Node "${id}": result is blank or contains the [X] placeholder.`);
@@ -44,10 +47,10 @@ export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = pr
     for (const [fieldPath, value] of allStrings(node, `nodes[${index}]`)) {
       if (/TODO/i.test(value)) errors.push(`Content "${fieldPath}": TODO text is not allowed in a build.`);
     }
-    if (node.status === "shipped" && node.permissions === "uncleared") {
+    if (node.permissions === "uncleared") {
       errors.push(`Node "${id}": cannot publish while permissions are uncleared.`);
     }
-    const factual = nodeFields.map((field) => node[field]).filter((value) => typeof value === "string" || (field === "result" && typeof value === "number")).join(" ");
+    const factual = nodeFields.filter((field) => typeof node[field] === "string" || (field === "result" && typeof node[field] === "number")).map((field) => node[field]).join(" ");
     const claims = numericClaims(factual);
     const source = typeof node.source === "string" ? node.source.trim() : "";
     if (claims.length && (!source || /TODO/i.test(source))) {
@@ -73,11 +76,22 @@ export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = pr
     }
   }
   const ids = new Set(nodes.map((node) => node.id));
+  const edgeSignatures = new Set();
   for (const edge of edges) {
     const edgeId = edge.id ?? `${edge.from}->${edge.to}`;
+    const signature = `${edge.from}\u0000${edge.to}\u0000${edge.kind}`;
+    if (edgeSignatures.has(signature)) errors.push(`Edge "${edgeId}": duplicate from/to/kind relationship.`);
+    edgeSignatures.add(signature);
+    if (edge.from === edge.to) errors.push(`Edge "${edgeId}": from and to nodes must differ.`);
+    if (!["led_to", "concept", "parallel"].includes(edge.kind)) errors.push(`Edge "${edgeId}": kind is invalid.`);
     for (const endpoint of ["from", "to"]) {
       if (!ids.has(edge[endpoint])) errors.push(`Edge "${edgeId}": ${endpoint} node "${edge[endpoint]}" does not exist.`);
     }
+  }
+  if (requireCaseStudies) {
+    const documentIds = new Set(mdx.map((document, index) => path.basename(typeof document === "string" ? `${index}.mdx` : document.path, ".mdx")));
+    for (const id of ids) if (!documentIds.has(id)) errors.push(`Node "${id}": case-study document is missing.`);
+    for (const id of documentIds) if (!ids.has(id)) errors.push(`Case study "${id}": no published node exists.`);
   }
   if (production && (!siteUrl?.trim() || siteUrl === placeholderUrl || siteUrl === "firstnamelastname.com")) {
     errors.push("Production build: SITE_URL still uses the placeholder; configure the production domain.");
@@ -96,12 +110,7 @@ async function readJson(file, fallback) {
 async function loadProjectContent() {
   const nodes = await readJson(path.join(root, "content/nodes.json"), []);
   const edges = await readJson(path.join(root, "content/edges.json"), []);
-  let siteUrl = process.env.SITE_URL ?? placeholderUrl;
-  try {
-    const config = await readFile(path.join(root, "lib/site-config.ts"), "utf8");
-    const configured = config.match(/export\s+const\s+SITE_URL\s*=\s*["']([^"']*)["']/);
-    if (configured) siteUrl = configured[1];
-  } catch (error) { if (error.code !== "ENOENT") throw error; }
+  const siteUrl = process.env.SITE_URL ?? placeholderUrl;
   const mdx = [];
   const mdxDir = path.join(root, "content/case-studies");
   try {
@@ -116,7 +125,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const fixturePath = process.argv[2];
     const content = fixturePath ? await readJson(path.resolve(fixturePath), {}) : await loadProjectContent();
-    const errors = validateContent({ ...content, production: content.production ?? process.env.PORTFOLIO_BUILD_MODE === "production" });
+    const errors = validateContent({ ...content, production: content.production ?? process.env.PORTFOLIO_BUILD_MODE === "production", requireCaseStudies: !fixturePath });
     if (errors.length) {
       for (const error of errors) console.error(error);
       process.exitCode = 1;

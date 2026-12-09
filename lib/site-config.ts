@@ -1,1 +1,1 @@
-export const SITE_URL = "https://portfolio-six-red-oynb6822j2.vercel.app/";
+export const SITE_URL = process.env.SITE_URL?.trim() || "https://firstnamelastname.com";
