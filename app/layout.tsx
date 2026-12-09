@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site-config";
 
-const isProduction = process.env.VERCEL_ENV === "production";
+const isProduction = process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
