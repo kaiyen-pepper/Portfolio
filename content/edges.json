@@ -1,0 +1,10 @@
+[
+  {
+    "id": "claude-101-and-ai-fluency-certifications__led-to__meal-prep",
+    "from": "claude-101-and-ai-fluency-certifications",
+    "to": "meal-prep",
+    "kind": "led_to",
+    "label": "side-branch sequence",
+    "approved": "yes"
+  }
+]

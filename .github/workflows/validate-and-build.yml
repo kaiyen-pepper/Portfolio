@@ -34,4 +34,4 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build
-        run: npm run build
+        run: PORTFOLIO_BUILD_MODE=preview npm run build

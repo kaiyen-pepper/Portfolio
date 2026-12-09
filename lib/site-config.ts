@@ -1,1 +1,1 @@
-export const SITE_URL = "https://firstnamelastname.com";
+export const SITE_URL = process.env.SITE_URL?.trim() || "https://firstnamelastname.com";

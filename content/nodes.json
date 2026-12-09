@@ -1,0 +1,61 @@
+[
+  {
+    "id": "adaptive-calendar-scheduler",
+    "title": "Adaptive Calendar Scheduler",
+    "one_line": "Developing a scheduling system that interprets natural-language requests, detects conflicts, and proposes constraint-aware rescheduling plans with human approval.",
+    "status": "in-development",
+    "result": "pending",
+    "source": "Resume · Adaptive Calendar Scheduler; portfolio positioning statement."
+  },
+  {
+    "id": "missa-events-director",
+    "title": "MISSA Events Director",
+    "one_line": "Revived the Alumni Reunion after about 15 years, with 80+ attendees; shipped the Annual Tech Mixer, with 70+ attendees; raised $11k for the Alumni Reunion.",
+    "status": "shipped",
+    "result": "$11k",
+    "source": "User statement."
+  },
+  {
+    "id": "missa-cybersecurity-awareness-fair-csaf",
+    "title": "MISSA Cybersecurity & Awareness Fair (CSAF)",
+    "one_line": "Took over the club CSAF project with 6 weeks remaining and collaborated on 3 interactive demonstrations: a bank password game, training, and a presentation. Earned best venue placement in one of 4 rooms, in a room with 10 booths; the fair had about 30 booths total.",
+    "status": "shipped",
+    "result": 10,
+    "source": "User statement and Leadership resume."
+  },
+  {
+    "id": "meal-prep",
+    "title": "Meal Prep",
+    "one_line": "Built a recipe pipeline that extracts and structures ingredients from YouTube descriptions, captions, or manual paste; tracks pantry items and scales shopping lists; estimates full-package and recipe-usage costs.",
+    "status": "shipped",
+    "result": "pending",
+    "source": "User statement and Google AI Studio project.",
+    "links": [
+      {
+        "url": "https://ai.studio/apps/7e8fa353-6548-4b63-b3bd-6a3f0aa073c9",
+        "label": "Google AI Studio project",
+        "visibility": "public"
+      }
+    ]
+  },
+  {
+    "id": "claude-101-and-ai-fluency-certifications",
+    "title": "Claude 101 and AI Fluency certifications",
+    "one_line": "Completed certifications covering AI Fluency, prompting, evaluation, responsible use, and Claude tools such as Projects, Skills, Connectors, and Research.",
+    "status": "shipped",
+    "result": "pending",
+    "source": "User statement and provided certification objectives.",
+    "links": [
+      {
+        "url": "https://academy.claude.com/verify/5d68e0dff3260e072eef5f13ecbd9475",
+        "label": "Claude 101 verification",
+        "visibility": "public"
+      },
+      {
+        "url": "https://academy.claude.com/verify/afda325b6a96d2617d548a654e0cd116",
+        "label": "AI Fluency verification",
+        "visibility": "public"
+      }
+    ]
+  }
+]
