@@ -32,8 +32,13 @@
     "source": "User statement and Google AI Studio project.",
     "links": [
       {
-        "url": "https://ai.studio/apps/7e8fa353-6548-4b63-b3bd-6a3f0aa073c9",
-        "label": "Google AI Studio project",
+        "url": "https://ai.studio/apps/7e8fa353-6548-4b63-b3bd-6a3f0aa073c9?fullscreenApplet=true",
+        "label": "App showcase",
+        "visibility": "public"
+      },
+      {
+        "url": "https://github.com/kaiyen-pepper/Better-Grocery-List",
+        "label": "Source code",
         "visibility": "public"
       }
     ]
