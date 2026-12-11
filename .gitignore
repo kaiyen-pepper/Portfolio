@@ -3,6 +3,7 @@
 /out
 /next-env.d.ts
 /resume
-/.docs
+/docs
 build.md
+AGENTS.md
 .DS_Store
