@@ -1,20 +1,39 @@
-import Link from "next/link";
 import type { PublicNode } from "@/lib/public-content";
 
 function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
-export function NodeCard({ node }: { node: PublicNode }) {
+export function NodeCard<T extends PublicNode>({
+  node,
+  selected = false,
+  dimmed = false,
+  onSelect,
+  cardRef,
+}: {
+  node: T;
+  selected?: boolean;
+  dimmed?: boolean;
+  onSelect: (node: T, opener: HTMLButtonElement) => void;
+  cardRef?: (element: HTMLButtonElement | null) => void;
+}) {
   return (
-    <article id={node.id} className="node-card">
-      <h3><Link href={`/case-studies/${node.id}`}>{node.title}</Link></h3>
-      <p>{node.one_line}</p>
-      <p className="node-meta"><span>{statusLabel(node.status)}</span><span>Result: {node.result}</span></p>
-      <p className="node-source">Source: {node.source}</p>
-      {node.links?.filter((link) => link.visibility === "public").map((link) => (
-        <a className="evidence-link" href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-      ))}
-    </article>
+    <button
+      type="button"
+      ref={cardRef}
+      className={`node-card${selected ? " is-selected" : ""}${dimmed ? " is-dimmed" : ""}`}
+      aria-expanded={selected}
+      aria-haspopup="dialog"
+      aria-label={`View details for ${node.title}`}
+      onClick={(event) => onSelect(node, event.currentTarget)}
+    >
+      <span className="node-card-title">{node.title}</span>
+      <span className="node-card-description">{node.one_line}</span>
+      <span className="node-meta">
+        <span>Status: {statusLabel(node.status)}</span>
+        <span>Result: {node.result}</span>
+      </span>
+      <span className="node-source">Source: {node.source}</span>
+    </button>
   );
 }
