@@ -1,20 +1,35 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { PublicNode } from "@/lib/public-content";
+import type { PublicEdge, PublicNode } from "@/lib/public-content";
 
 function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
+function relationshipDescriptions(node: PublicNode, edges: PublicEdge[], nodes: PublicNode[]): string[] {
+  return edges.flatMap((edge) => {
+    if (edge.from !== node.id && edge.to !== node.id) return [];
+    const from = nodes.find((candidate) => candidate.id === edge.from);
+    const to = nodes.find((candidate) => candidate.id === edge.to);
+    if (!from || !to) return [];
+    return [`${from.title} → ${to.title} · ${edge.label}`];
+  });
+}
+
 export function DetailDialog({
   node,
+  nodes,
+  edges,
   onDismiss,
 }: {
   node: PublicNode | null;
+  nodes: PublicNode[];
+  edges: PublicEdge[];
   onDismiss: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const relationships = node ? relationshipDescriptions(node, edges, nodes) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -35,9 +50,19 @@ export function DetailDialog({
     >
       {node ? (
         <>
+          <p className="detail-category">{node.category}</p>
           <h2 id="detail-title" className="detail-title">{node.title}</h2>
           <p className="detail-description">{node.one_line}</p>
+          <div className="detail-illustration" aria-hidden="true">
+            <svg viewBox="0 0 240 140" focusable="false">
+              <path d="M120 20 88 86h64L120 20Zm-44 58-26 46h56L76 78Zm88 0-26 46h56l-30-46Z" fill="var(--color-tree-leaf)" />
+              <path d="M112 84h16v48h-16z" fill="var(--color-tree-trunk)" />
+              <path d="M54 132h132" stroke="var(--color-rust)" strokeWidth="4" />
+            </svg>
+          </div>
           <dl className="detail-facts">
+            <dt>Date</dt>
+            <dd>{node.dates}</dd>
             <dt>Status</dt>
             <dd>{statusLabel(node.status)}</dd>
             <dt>Result</dt>
@@ -45,6 +70,11 @@ export function DetailDialog({
             <dt>Source</dt>
             <dd>{node.source}</dd>
           </dl>
+          {relationships.length > 0 ? (
+            <div className="relationship-explanation" aria-label="Approved relationships">
+              {relationships.map((relationship) => <p key={relationship}>{relationship}</p>)}
+            </div>
+          ) : null}
           <div className="detail-links">
             <a href={`/case-studies/${node.id}`}>Read case study</a>
             {node.links?.filter((link) => link.visibility === "public").map((link) => (

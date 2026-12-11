@@ -1,5 +1,10 @@
 import { PortfolioViews } from "@/components/PortfolioViews";
+import { PortfolioProof } from "@/components/PortfolioProof";
 import { edges, nodes } from "@/lib/public-content";
+import { orderPortfolioNodes } from "@/lib/tree-layout";
+
+const displayedNodes = orderPortfolioNodes(nodes);
+const certificationLinks = nodes.find((node) => node.id === "claude-101-and-ai-fluency-certifications")?.links ?? [];
 
 const tiers = [
   { className: "legend-canopy", label: "Last 12 months" },
@@ -9,9 +14,11 @@ const tiers = [
 
 export default function HomePage() {
   return (
-    <PortfolioViews nodes={nodes} edges={edges}>
+    <PortfolioViews nodes={displayedNodes} edges={edges}>
       <header className="hero" id="top">
         <h1 className="hero-title">Portfolio</h1>
+        <p className="hero-lead">Software Engineer. Verify the work, not just the person.</p>
+        <PortfolioProof certifications={certificationLinks} />
         <section className="legend" aria-label="Project age legend">
           {tiers.map((tier) => (
             <span className="legend-item" key={tier.className}>

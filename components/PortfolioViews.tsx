@@ -63,11 +63,14 @@ export function PortfolioViews({ nodes, edges, children }: { nodes: PublicNode[]
           {view === "tree" ? (
             <TreeView nodes={nodes} edges={edges} selectedId={selectedNode?.id ?? null} highlightedIds={branch} onSelect={onSelect} />
           ) : (
-            <WorkView nodes={nodes} edges={edges} selectedId={selectedNode?.id ?? null} highlightedIds={branch} onSelect={onSelect} />
+            <>
+              <h2 className="section-heading">Selected work</h2>
+              <WorkView nodes={nodes} selectedId={selectedNode?.id ?? null} highlightedIds={branch} onSelect={onSelect} />
+            </>
           )}
         </section>
       </main>
-      <DetailDialog node={selectedNode} onDismiss={() => setSelectedNode(null)} />
+      <DetailDialog node={selectedNode} nodes={nodes} edges={edges} onDismiss={() => setSelectedNode(null)} />
     </>
   );
 }
