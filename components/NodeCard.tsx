@@ -1,52 +1,42 @@
-import Link from "next/link";
-import styles from "@/components/Tree.module.css";
-import type { PositionedNode } from "@/lib/tree-layout";
+import type { PublicNode } from "@/lib/public-content";
+import { getProjectTier } from "@/lib/tree-layout";
 
-function statusLabel(status: PositionedNode["status"]): string {
+function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
-export function NodeCard({
+export function NodeCard<T extends PublicNode>({
   node,
-  selected,
-  dimmed,
+  selected = false,
+  dimmed = false,
   onSelect,
   cardRef,
 }: {
-  node: PositionedNode;
-  selected: boolean;
-  dimmed: boolean;
-  onSelect: (node: PositionedNode, opener: HTMLButtonElement) => void;
-  cardRef: (element: HTMLElement | null) => void;
+  node: T;
+  selected?: boolean;
+  dimmed?: boolean;
+  onSelect: (node: T, opener: HTMLButtonElement) => void;
+  cardRef?: (element: HTMLButtonElement | null) => void;
 }) {
   return (
-    <article
-      className={`${styles.treeCard}${selected ? ` ${styles.isSelected}` : ""}${dimmed ? ` ${styles.isDimmed}` : ""}`}
-      data-node-id={node.id}
-      data-side={node.side}
-      data-tier={node.tier}
-      id={node.id}
+    <button
+      type="button"
       ref={cardRef}
+      className={`node-card${selected ? " is-selected" : ""}${dimmed ? " is-dimmed" : ""}`}
+      data-tier={getProjectTier(node.dates)}
+      aria-expanded={selected}
+      aria-haspopup="dialog"
+      aria-label={`View details for ${node.title}`}
+      onClick={(event) => onSelect(node, event.currentTarget)}
     >
-      <span className={styles.branchBadge}>{node.branch}</span>
-      <button
-        aria-expanded={selected}
-        aria-haspopup="dialog"
-        aria-label={`View details for ${node.title}`}
-        className={styles.cardSelect}
-        onClick={(event) => onSelect(node, event.currentTarget)}
-        type="button"
-      >
-        <span className={styles.cardTitle}>{node.title}</span>
-      </button>
-      <p className={styles.cardDate}>{node.dateRange}</p>
-      <p className={styles.cardSummary}>{node.one_line}</p>
-      <p className="node-meta"><span>Status: {statusLabel(node.status)}</span><span>Result: {node.result}</span></p>
-      <p className="node-source">Source: {node.source}</p>
-      <Link className="evidence-link case-study-link" href={`/case-studies/${node.id}`}>Read case study</Link>
-      {node.links?.filter((link) => link.visibility === "public").map((link) => (
-        <a className="evidence-link" href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-      ))}
-    </article>
+      <span className="node-category">{node.category}</span>
+      <span className="node-card-title">{node.title}</span>
+      <span className="node-date">{node.dates}</span>
+      <span className="node-card-description">{node.one_line}</span>
+      <span className="node-meta">
+        <span>Status: {statusLabel(node.status)}</span>
+        <span>Result: {node.result}</span>
+      </span>
+    </button>
   );
 }

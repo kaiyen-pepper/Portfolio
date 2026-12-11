@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Design-only portfolio mockup based on the approved Redwood prototype.">
+  <title>Portfolio mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F9F6F2;
+      --ink: #0E0E0E;
+      --sand: #EEE5D9;
+      --rust: #892500;
+      --stone: #868686;
+      --canopy: #1A2A14;
+      --mid: #2F4A1E;
+      --trunk-tier: #7A2E22;
+      --soft: #E8E2D0;
+      --tree-trunk: #9A4A2B;
+      --on-tier: #FFFFFF;
+      --branch-highlight: #E0842F;
+      --media-ink: #51473D;
+      --leaf: #4F7A2E;
+      --leaf-light: #6B9440;
+      --leaf-dark: #3E6425;
+      --focus: #0B5CAD;
+      --body: "Raleway", Arial, sans-serif;
+      --display: "Poppins", Arial, sans-serif;
+      font-family: var(--body);
+      color: var(--ink);
+      background: var(--bg);
+      box-sizing: border-box;
+    }
+    *, *::before, *::after { box-sizing: inherit; }
+    html { scroll-padding-top: 76px; }
+    body { margin: 0; font: 400 15px/1.65 var(--body); background: var(--bg); }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .nav { position: sticky; z-index: 10; top: 0; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 8px 24px; border-bottom: 1px solid var(--stone); background: var(--bg); }
+    .brand { margin-right: auto; color: var(--rust); font-size: 28px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    .tab { min-height: 44px; padding: 8px 4px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--ink); cursor: pointer; font: 600 13px/1.2 var(--body); letter-spacing: .192em; text-transform: uppercase; }
+    .tab[aria-pressed="true"] { border-bottom-color: var(--rust); }
+    .cta { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 10px 20px; border: 2px solid var(--ink); background: var(--ink); color: var(--on-tier); font: 600 13px/1.2 var(--body); letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .hero { max-width: 1100px; margin: 0 auto; padding: 32px 24px 0; text-align: center; }
+    .eyebrow { margin: 0 0 6px; color: var(--rust); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--display); }
+    h1 { margin: 0; font-size: clamp(30px, 7vw, 62px); font-weight: 700; letter-spacing: .154em; line-height: 1.15; text-transform: uppercase; }
+    .lead { max-width: 30ch; margin: 12px auto 0; font-size: clamp(18px, 2.4vw, 24px); font-weight: 600; }
+    .proof { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .proof-link { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 10px 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; font: 700 13px/1.2 var(--body); letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .proof-link:hover, .proof-link:focus-visible { background: var(--sand); }
+    .alum-box { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 14px; background: var(--sand); font-size: 13px; font-weight: 700; }
+    .certification-control { position: relative; }
+    .certification-menu { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; display: grid; min-width: 240px; gap: 2px; padding: 8px; border: 1px solid var(--stone); background: var(--bg); text-align: left; }
+    .certification-menu[hidden] { display: none; }
+    .certification-menu a { padding: 8px; color: var(--rust); font-size: 13px; font-weight: 700; }
+    .certification-menu a:hover, .certification-menu a:focus-visible { background: var(--sand); }
+    .legend { display: flex; justify-content: center; gap: 12px 16px; flex-wrap: wrap; margin-top: 20px; font-size: 13px; font-weight: 600; }
+    .legend span { display: inline-flex; align-items: center; }
+    .legend i { width: 12px; height: 12px; margin-right: 6px; }
+    .legend .canopy { background: var(--canopy); }
+    .legend .mid { background: var(--mid); }
+    .legend .trunk { background: var(--trunk-tier); }
+    main { max-width: 1280px; margin: 24px auto 0; padding: 0 24px 100px; }
+    .section-head { margin: 0 0 20px; font-size: clamp(22px, 3vw, 30px); font-weight: 600; }
+    .tree-scene { position: relative; isolation: isolate; }
+    .tree-art { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .branch-edge { fill: none; stroke: var(--rust); stroke-width: 5; stroke-linecap: round; transition: stroke .18s ease, stroke-width .18s ease; }
+    .branch-edge.is-on { stroke: var(--branch-highlight); stroke-width: 8; }
+    .tree-rows { display: grid; gap: 88px; padding: 72px 0 100px; }
+    .tree-row { display: grid; grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr); align-items: start; min-height: 210px; }
+    .tree-cell { display: flex; gap: 16px; align-items: flex-start; }
+    .tree-cell.left { grid-column: 1; justify-content: flex-end; }
+    .tree-cell.right { grid-column: 3; justify-content: flex-start; }
+    .tree-cell.lower { padding-top: 58px; }
+    .tree-cell .project-card { flex: 0 1 290px; }
+    .project-card { position: relative; z-index: 1; min-width: 0; padding: 18px 20px; border: 2px solid var(--bg); background: var(--canopy); color: var(--on-tier); text-align: left; }
+    .project-card[data-tier="mid"] { background: var(--mid); }
+    .project-card[data-tier="trunk"] { background: var(--trunk-tier); }
+    button.project-card { display: block; width: 100%; cursor: pointer; font: inherit; transform-origin: right bottom; transition: transform 180ms ease, opacity 180ms ease; }
+    .tree-cell.right button.project-card { transform-origin: left bottom; }
+    .branch-badge { display: inline-block; margin-bottom: 8px; padding: 4px 8px; background: var(--sand); color: var(--ink); font-size: 12px; font-weight: 700; }
+    .project-card h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .065em; line-height: 1.3; text-transform: uppercase; }
+    .date { margin: 4px 0 8px; color: var(--soft); font-size: 14px; }
+    .summary { margin: 0 0 12px; color: var(--soft); font-size: 14px; line-height: 1.55; }
+    .card-facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 8px; margin: 0; color: var(--soft); font-size: 13px; }
+    .card-facts dt { color: var(--on-tier); font-weight: 700; }
+    .card-facts dd { margin: 0; overflow-wrap: anywhere; }
+    .work-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); align-items: stretch; gap: 24px; }
+    .work-grid .project-card { height: 100%; }
+    .work-grid button.project-card { transform: none !important; opacity: 1 !important; }
+    body[data-view="work"] .tree-scene { display: none; }
+    body[data-view="work"] .work-grid { display: grid; }
+    .media-panel { display: grid; min-height: 150px; place-items: center; margin: 8px 0 16px; background: var(--sand); color: var(--media-ink); text-align: center; }
+    .media-panel svg { width: min(160px, 70%); height: 120px; }
+    dialog { width: min(560px, calc(100% - 32px)); max-height: 90vh; padding: 24px; overflow: auto; border: 3px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink); }
+    dialog::backdrop { background: rgb(31 26 20 / 55%); }
+    .dialog-kicker { margin: 0 0 8px; color: var(--rust); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    dialog h2 { margin: 0; font-size: 25px; line-height: 1.2; }
+    .dialog-copy { margin: 12px 0 0; }
+    .detail-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 20px 0; }
+    .detail-facts dt { font-weight: 700; }
+    .detail-facts dd { margin: 0; overflow-wrap: anywhere; }
+    .branch-trail { margin: 16px 0 20px; padding-top: 12px; border-top: 1px solid var(--stone); }
+    .dialog-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .dialog-actions a { font-weight: 700; }
+    .close { min-height: 44px; padding: 10px 20px; border: 0; background: var(--ink); color: var(--on-tier); cursor: pointer; font: 600 13px var(--body); letter-spacing: .13em; text-transform: uppercase; }
+    body.has-selection .tree-scene .project-card:not(.is-connected) { opacity: .45; }
+    .tree-scene .project-card.is-selected { outline: 3px solid var(--rust); outline-offset: 3px; }
+    @media (max-width: 740px) {
+      .nav { gap: 8px; padding-inline: 16px; }
+      .brand { font-size: 20px; }
+      .tab { font-size: 12px; letter-spacing: .12em; }
+      .nav-contact { display: none; }
+      .hero { padding-inline: 16px; }
+      main { padding-inline: 16px; }
+      .tree-rows { gap: 28px; padding: 40px 0 64px; }
+      .tree-row { grid-template-columns: 1fr; gap: 12px; }
+      .tree-cell, .tree-cell.left, .tree-cell.right { grid-column: 1; justify-content: center; padding: 0; }
+      .tree-cell .project-card { flex-basis: min(100%, 340px); }
+      .tree-art { opacity: .78; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button.project-card { transition: none; }
+    }
+  </style>
+</head>
+<body data-view="tree">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="Portfolio home">Portfolio</a>
+    <button class="tab" type="button" data-view-button="tree" aria-pressed="true">Tree</button>
+    <button class="tab" type="button" data-view-button="work" aria-pressed="false">Work</button>
+    <span class="cta nav-contact" aria-label="Contact action">Contact</span>
+  </nav>
+
+  <header class="hero" id="top">
+    <p class="eyebrow">Selected work</p>
+    <h1>Portfolio</h1>
+    <p class="lead">Software Engineer. Verify the work, not just the person.</p>
+    <div class="proof" aria-label="Portfolio links">
+      <button class="proof-link" type="button" aria-label="LinkedIn profile">LinkedIn</button>
+      <span class="alum-box">Cal Poly Pomona Alum</span>
+      <div class="certification-control">
+        <button class="proof-link" id="certifications-toggle" type="button" aria-expanded="false" aria-controls="certifications-menu">Certifications</button>
+        <div class="certification-menu" id="certifications-menu" hidden>
+          <a href="https://academy.claude.com/verify/5d68e0dff3260e072eef5f13ecbd9475" target="_blank" rel="noreferrer">Claude 101 verification</a>
+          <a href="https://academy.claude.com/verify/afda325b6a96d2617d548a654e0cd116" target="_blank" rel="noreferrer">AI Fluency verification</a>
+        </div>
+      </div>
+    </div>
+    <section class="legend" aria-label="Project age legend">
+      <span><i class="canopy"></i>Last 12 months</span>
+      <span><i class="mid"></i>1–2 years ago</span>
+      <span><i class="trunk"></i>Earlier</span>
+    </section>
+  </header>
+
+  <main>
+    <h2 class="section-head" id="work-heading" hidden>Selected work</h2>
+    <section class="tree-scene" aria-label="Tree view">
+      <svg class="tree-art" viewBox="0 0 1200 980" preserveAspectRatio="none" aria-hidden="true">
+        <g class="foliage">
+          <circle cx="600" cy="185" r="162" fill="var(--leaf)" />
+          <circle cx="485" cy="230" r="115" fill="var(--leaf-light)" />
+          <circle cx="718" cy="232" r="126" fill="var(--leaf-dark)" />
+          <circle cx="600" cy="292" r="128" fill="var(--leaf-light)" />
+          <circle cx="412" cy="350" r="73" fill="var(--leaf)" />
+          <circle cx="792" cy="354" r="84" fill="var(--leaf)" />
+          <circle cx="346" cy="226" r="70" fill="var(--leaf-dark)" />
+          <circle cx="438" cy="142" r="64" fill="var(--leaf-light)" />
+          <circle cx="523" cy="95" r="72" fill="var(--leaf)" />
+          <circle cx="673" cy="94" r="70" fill="var(--leaf-dark)" />
+          <circle cx="766" cy="155" r="66" fill="var(--leaf-light)" />
+          <circle cx="854" cy="226" r="72" fill="var(--leaf-dark)" />
+          <circle cx="343" cy="422" r="70" fill="var(--leaf-light)" />
+          <circle cx="426" cy="444" r="72" fill="var(--leaf-dark)" />
+          <circle cx="510" cy="426" r="67" fill="var(--leaf)" />
+          <circle cx="696" cy="427" r="71" fill="var(--leaf-light)" />
+          <circle cx="780" cy="438" r="74" fill="var(--leaf-dark)" />
+          <circle cx="865" cy="412" r="70" fill="var(--leaf-light)" />
+          <circle cx="390" cy="302" r="58" fill="var(--leaf)" />
+          <circle cx="812" cy="295" r="62" fill="var(--leaf-dark)" />
+        </g>
+        <path d="M560 330 C555 520 580 660 515 845 L680 845 C618 658 648 508 640 330 Z" fill="var(--tree-trunk)" />
+        <path d="M600 585 C490 484 398 400 330 292 M603 584 C702 484 801 392 872 277 M600 617 C470 590 380 558 298 486 M608 620 C748 584 832 548 912 470" fill="none" stroke="var(--tree-trunk)" stroke-width="18" stroke-linecap="round" />
+        <path d="M476 845 Q430 883 410 934 M532 844 Q505 890 500 952 M656 844 Q700 887 724 946 M548 852 Q548 902 538 964 M575 853 Q566 901 575 948 M619 854 Q637 907 648 962 M670 850 Q731 872 766 923 M489 850 Q445 861 375 900 M525 850 Q481 887 455 948 M646 850 Q684 881 700 952 M591 850 Q600 901 603 964 M660 848 Q715 860 802 895" fill="none" stroke="var(--tree-trunk)" stroke-width="12" stroke-linecap="round" />
+        <path class="branch-edge" id="cert-meal-edge" data-edge="cert-meal" />
+      </svg>
+      <div class="tree-rows">
+        <div class="tree-row">
+          <div class="tree-cell left">
+            <button class="project-card" data-id="adaptive-calendar-scheduler" data-tier="canopy" type="button" aria-haspopup="dialog">
+              <span class="branch-badge">AI Product</span>
+              <h3>Adaptive Calendar Scheduler</h3>
+              <p class="date">Aug 2026–present</p>
+              <p class="summary">Developing a scheduling system that interprets natural-language requests, detects conflicts, and proposes constraint-aware rescheduling plans with human approval.</p>
+              <dl class="card-facts"><dt>Status</dt><dd>In development</dd><dt>Result</dt><dd>pending</dd></dl>
+            </button>
+          </div>
+          <div class="tree-cell right">
+            <button class="project-card" data-id="claude-101-and-ai-fluency-certifications" data-tier="canopy" type="button" aria-haspopup="dialog">
+              <span class="branch-badge">AI Software</span>
+              <h3>Claude 101 and AI Fluency certifications</h3>
+              <p class="date">Nov–Dec 2026</p>
+              <p class="summary">Completed certifications covering AI Fluency, prompting, evaluation, responsible use, and Claude tools such as Projects, Skills, Connectors, and Research.</p>
+              <dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>pending</dd></dl>
+            </button>
+          </div>
+        </div>
+        <div class="tree-row">
+          <div class="tree-cell left">
+            <button class="project-card" data-id="missa-cybersecurity-awareness-fair-csaf" data-tier="trunk" type="button" aria-haspopup="dialog">
+              <span class="branch-badge">MISSA Leadership</span>
+              <h3>MISSA Cybersecurity &amp; Awareness Fair (CSAF)</h3>
+              <p class="date">Aug–Oct 2024</p>
+              <p class="summary">Took over the club CSAF project with 6 weeks remaining and collaborated on 3 interactive demonstrations: a bank password game, training, and a presentation. Earned best venue placement in one of 4 rooms, in a room with 10 booths; the fair had about 30 booths total.</p>
+              <dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>10</dd></dl>
+            </button>
+          </div>
+          <div class="tree-cell right lower">
+            <button class="project-card" data-id="meal-prep" data-tier="canopy" type="button" aria-haspopup="dialog">
+              <span class="branch-badge">AI Product</span>
+              <h3>Meal Prep</h3>
+              <p class="date">Oct–Nov 2026</p>
+              <p class="summary">Built a recipe pipeline that extracts and structures ingredients from YouTube descriptions, captions, or manual paste; tracks pantry items and scales shopping lists; estimates full-package and recipe-usage costs.</p>
+              <dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>pending</dd></dl>
+            </button>
+          </div>
+        </div>
+        <div class="tree-row">
+          <div class="tree-cell left lower">
+            <button class="project-card" data-id="missa-events-director" data-tier="trunk" type="button" aria-haspopup="dialog">
+              <span class="branch-badge">MISSA Leadership</span>
+              <h3>MISSA Events Director</h3>
+              <p class="date">Mar 2024–Apr 2025</p>
+              <p class="summary">Revived the Alumni Reunion after about 15 years, with 80+ attendees; shipped the Annual Tech Mixer, with 70+ attendees; raised $11k for the Alumni Reunion.</p>
+              <dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>$11k</dd></dl>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-grid" aria-label="Work view">
+      <button class="project-card" data-id="adaptive-calendar-scheduler" data-tier="canopy" type="button" aria-haspopup="dialog"><span class="branch-badge">AI Product</span><h3>Adaptive Calendar Scheduler</h3><p class="date">Aug 2026–present</p><p class="summary">Developing a scheduling system that interprets natural-language requests, detects conflicts, and proposes constraint-aware rescheduling plans with human approval.</p><dl class="card-facts"><dt>Status</dt><dd>In development</dd><dt>Result</dt><dd>pending</dd></dl></button>
+      <button class="project-card" data-id="claude-101-and-ai-fluency-certifications" data-tier="canopy" type="button" aria-haspopup="dialog"><span class="branch-badge">AI Software</span><h3>Claude 101 and AI Fluency certifications</h3><p class="date">Nov–Dec 2026</p><p class="summary">Completed certifications covering AI Fluency, prompting, evaluation, responsible use, and Claude tools such as Projects, Skills, Connectors, and Research.</p><dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>pending</dd></dl></button>
+      <button class="project-card" data-id="meal-prep" data-tier="canopy" type="button" aria-haspopup="dialog"><span class="branch-badge">AI Product</span><h3>Meal Prep</h3><p class="date">Oct–Nov 2026</p><p class="summary">Built a recipe pipeline that extracts and structures ingredients from YouTube descriptions, captions, or manual paste; tracks pantry items and scales shopping lists; estimates full-package and recipe-usage costs.</p><dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>pending</dd></dl></button>
+      <button class="project-card" data-id="missa-cybersecurity-awareness-fair-csaf" data-tier="trunk" type="button" aria-haspopup="dialog"><span class="branch-badge">MISSA Leadership</span><h3>MISSA Cybersecurity &amp; Awareness Fair (CSAF)</h3><p class="date">Aug–Oct 2024</p><p class="summary">Took over the club CSAF project with 6 weeks remaining and collaborated on 3 interactive demonstrations: a bank password game, training, and a presentation. Earned best venue placement in one of 4 rooms, in a room with 10 booths; the fair had about 30 booths total.</p><dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>10</dd></dl></button>
+      <button class="project-card" data-id="missa-events-director" data-tier="trunk" type="button" aria-haspopup="dialog"><span class="branch-badge">MISSA Leadership</span><h3>MISSA Events Director</h3><p class="date">Mar 2024–Apr 2025</p><p class="summary">Revived the Alumni Reunion after about 15 years, with 80+ attendees; shipped the Annual Tech Mixer, with 70+ attendees; raised $11k for the Alumni Reunion.</p><dl class="card-facts"><dt>Status</dt><dd>Shipped</dd><dt>Result</dt><dd>$11k</dd></dl></button>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <p class="dialog-kicker" id="detail-kicker"></p>
+    <h2 id="detail-title"></h2>
+    <p class="dialog-copy" id="detail-copy"></p>
+    <div class="media-panel" aria-label="Illustrative media area for this design mockup">
+      <svg viewBox="0 0 160 120" aria-hidden="true"><path d="M27 95 61 58l22 23 18-18 32 32H27Z" fill="var(--leaf-light)"/><circle cx="108" cy="36" r="12" fill="var(--rust)"/><path d="M20 102h120" stroke="var(--stone)" stroke-width="2"/></svg>
+    </div>
+    <dl class="detail-facts"><dt>Date</dt><dd id="detail-date"></dd><dt>Status</dt><dd id="detail-status"></dd><dt>Result</dt><dd id="detail-result"></dd><dt>Source</dt><dd id="detail-source"></dd></dl>
+    <p class="branch-trail" id="branch-trail"></p>
+    <div class="dialog-actions"><a id="case-link" href="#">Read case study</a><button class="close" type="button">Close</button></div>
+  </dialog>
+
+  <script>
+    const projects = {
+      "adaptive-calendar-scheduler": { title: "Adaptive Calendar Scheduler", category: "AI Product", date: "Aug 2026–present", status: "In development", result: "pending", source: "Resume · Adaptive Calendar Scheduler; portfolio positioning statement.", description: "Developing a scheduling system that interprets natural-language requests, detects conflicts, and proposes constraint-aware rescheduling plans with human approval.", caseStudy: "/case-studies/adaptive-calendar-scheduler" },
+      "claude-101-and-ai-fluency-certifications": { title: "Claude 101 and AI Fluency certifications", category: "AI Software", date: "Nov–Dec 2026", status: "Shipped", result: "pending", source: "User statement and provided certification objectives.", description: "Completed certifications covering AI Fluency, prompting, evaluation, responsible use, and Claude tools such as Projects, Skills, Connectors, and Research.", caseStudy: "/case-studies/claude-101-and-ai-fluency-certifications" },
+      "meal-prep": { title: "Meal Prep", category: "AI Product", date: "Oct–Nov 2026", status: "Shipped", result: "pending", source: "User statement and Google AI Studio project.", description: "Built a recipe pipeline that extracts and structures ingredients from YouTube descriptions, captions, or manual paste; tracks pantry items and scales shopping lists; estimates full-package and recipe-usage costs.", caseStudy: "/case-studies/meal-prep" },
+      "missa-cybersecurity-awareness-fair-csaf": { title: "MISSA Cybersecurity & Awareness Fair (CSAF)", category: "MISSA Leadership", date: "Aug–Oct 2024", status: "Shipped", result: "10", source: "User statement and Leadership resume.", description: "Took over the club CSAF project with 6 weeks remaining and collaborated on 3 interactive demonstrations: a bank password game, training, and a presentation. Earned best venue placement in one of 4 rooms, in a room with 10 booths; the fair had about 30 booths total.", caseStudy: "/case-studies/missa-cybersecurity-awareness-fair-csaf" },
+      "missa-events-director": { title: "MISSA Events Director", category: "MISSA Leadership", date: "Mar 2024–Apr 2025", status: "Shipped", result: "$11k", source: "User statement.", description: "Revived the Alumni Reunion after about 15 years, with 80+ attendees; shipped the Annual Tech Mixer, with 70+ attendees; raised $11k for the Alumni Reunion.", caseStudy: "/case-studies/missa-events-director" }
+    };
+    const dialog = document.querySelector("#detail");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const treeScene = document.querySelector(".tree-scene");
+    const treeSvg = document.querySelector(".tree-art");
+    const edge = document.querySelector("#cert-meal-edge");
+    const updateBranchEdge = () => {
+      const certification = treeScene.querySelector('[data-id="claude-101-and-ai-fluency-certifications"]');
+      const mealPrep = treeScene.querySelector('[data-id="meal-prep"]');
+      const svgBox = treeSvg.getBoundingClientRect();
+      const scaleX = 1200 / svgBox.width;
+      const scaleY = 980 / svgBox.height;
+      const point = (element, side) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          x: (side === "left" ? rect.left : rect.right) - svgBox.left,
+          y: rect.top + rect.height / 2 - svgBox.top
+        };
+      };
+      const from = point(certification, "left");
+      const to = point(mealPrep, "right");
+      const x1 = from.x * scaleX;
+      const y1 = from.y * scaleY;
+      const x2 = to.x * scaleX;
+      const y2 = to.y * scaleY;
+      const bend = Math.max(48, Math.abs(y2 - y1) * .24);
+      edge.setAttribute("d", `M ${x1} ${y1} C ${x1 - 34} ${y1 + bend}, ${x2 + 34} ${y2 - bend}, ${x2} ${y2}`);
+    };
+    const workHeading = document.querySelector("#work-heading");
+    const certificationToggle = document.querySelector("#certifications-toggle");
+    const certificationMenu = document.querySelector("#certifications-menu");
+    certificationToggle.addEventListener("click", () => {
+      const expanded = certificationToggle.getAttribute("aria-expanded") !== "true";
+      certificationToggle.setAttribute("aria-expanded", String(expanded));
+      certificationMenu.hidden = !expanded;
+    });
+    document.querySelectorAll("[data-view-button]").forEach((button) => button.addEventListener("click", () => {
+      const view = button.dataset.viewButton;
+      document.body.dataset.view = view;
+      document.querySelectorAll("[data-view-button]").forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+      workHeading.hidden = view === "tree";
+      if (view === "tree") requestAnimationFrame(updateBranchEdge);
+    }));
+    document.querySelectorAll("button.project-card").forEach((card) => card.addEventListener("click", (event) => {
+      const project = projects[card.dataset.id];
+      document.body.classList.add("has-selection");
+      document.querySelectorAll(".tree-scene .project-card").forEach((projectCard) => {
+        const connected = projectCard.dataset.id === card.dataset.id || (projectCard.dataset.id === "meal-prep" && card.dataset.id === "claude-101-and-ai-fluency-certifications") || (projectCard.dataset.id === "claude-101-and-ai-fluency-certifications" && card.dataset.id === "meal-prep");
+        projectCard.classList.toggle("is-connected", connected);
+        projectCard.classList.toggle("is-selected", projectCard === card);
+      });
+      edge.classList.toggle("is-on", ["meal-prep", "claude-101-and-ai-fluency-certifications"].includes(card.dataset.id));
+      document.querySelector("#detail-kicker").textContent = project.category;
+      document.querySelector("#detail-title").textContent = project.title;
+      document.querySelector("#detail-copy").textContent = project.description;
+      document.querySelector("#detail-date").textContent = project.date;
+      document.querySelector("#detail-status").textContent = project.status;
+      document.querySelector("#detail-result").textContent = project.result;
+      document.querySelector("#detail-source").textContent = project.source;
+      document.querySelector("#branch-trail").textContent = "[Relationship explanation]";
+      document.querySelector("#case-link").href = project.caseStudy;
+      dialog.showModal();
+    }));
+    const clearSelection = () => {
+      document.body.classList.remove("has-selection");
+      document.querySelectorAll(".tree-scene .project-card").forEach((card) => card.classList.remove("is-connected", "is-selected"));
+      edge.classList.remove("is-on");
+    };
+    dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", clearSelection);
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    const cards = [...document.querySelectorAll(".tree-scene .project-card")];
+    const updateScale = () => {
+      if (reducedMotion.matches || document.body.dataset.view !== "tree") {
+        cards.forEach((card) => { card.style.transform = ""; card.style.opacity = ""; });
+        return;
+      }
+      cards.forEach((card) => {
+        const center = card.getBoundingClientRect().top + card.offsetHeight / 2;
+        const progress = Math.max(0, 1 - Math.abs(center - innerHeight * .5) / (innerHeight * .6));
+        const eased = progress * progress * (3 - 2 * progress);
+        const side = card.closest(".tree-cell").classList.contains("right") ? 1 : -1;
+        card.style.transform = `scale(${.5 + .5 * eased}) rotate(${side * (1 - eased) * 5}deg)`;
+        card.style.opacity = String(.42 + .58 * eased);
+      });
+    };
+    let scheduled = false;
+    const scheduleScale = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(() => { scheduled = false; updateScale(); }); } };
+    addEventListener("scroll", scheduleScale, { passive: true });
+    addEventListener("resize", scheduleScale);
+    addEventListener("resize", updateBranchEdge);
+    document.fonts?.ready.then(updateBranchEdge);
+    reducedMotion.addEventListener("change", scheduleScale);
+    requestAnimationFrame(updateBranchEdge);
+    updateScale();
+  </script>
+</body>
+</html>

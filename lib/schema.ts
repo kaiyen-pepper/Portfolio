@@ -32,6 +32,7 @@ export interface PortfolioNode {
   id: TodoString;
   title: TodoString;
   one_line: TodoString;
+  category: TodoString;
   type: NodeType | "TODO";
   status: NodeStatus | "TODO";
   role: TodoString;
