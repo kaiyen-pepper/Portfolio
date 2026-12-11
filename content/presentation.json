@@ -1,0 +1,7 @@
+[
+  { "nodeId": "adaptive-calendar-scheduler", "branch": "AI Product", "dateRange": "Aug 2026–present", "tier": "canopy", "parentNodeId": null, "side": "left", "order": 0 },
+  { "nodeId": "missa-events-director", "branch": "MISSA Leadership", "dateRange": "Mar 2024–Apr 2025", "tier": "trunk", "parentNodeId": null, "side": "right", "order": 4 },
+  { "nodeId": "missa-cybersecurity-awareness-fair-csaf", "branch": "MISSA Leadership", "dateRange": "Aug–Oct 2024", "tier": "trunk", "parentNodeId": "missa-events-director", "side": "right", "order": 3 },
+  { "nodeId": "meal-prep", "branch": "AI Product", "dateRange": "Oct–Nov 2026", "tier": "mid", "parentNodeId": null, "side": "left", "order": 2 },
+  { "nodeId": "claude-101-and-ai-fluency-certifications", "branch": "AI Software", "dateRange": "Nov–Dec 2026", "tier": "canopy", "parentNodeId": "meal-prep", "side": "left", "order": 1 }
+]

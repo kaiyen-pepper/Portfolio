@@ -1,7 +1,7 @@
 import type { PublicNode } from "@/lib/public-content";
 import { getProjectTier } from "@/lib/tree-layout";
 
-function statusLabel(status: PublicNode["status"]): string {
+function statusLabel(status: PositionedNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
