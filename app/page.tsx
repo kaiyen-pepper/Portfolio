@@ -1,17 +1,47 @@
 import { BranchList } from "@/components/BranchList";
 import { edges, nodes } from "@/lib/public-content";
 
+const tiers = [
+  { className: "legend-canopy", label: "Last 12 months" },
+  { className: "legend-mid", label: "1–2 years ago" },
+  { className: "legend-trunk", label: "Earlier" },
+];
+
 export default function HomePage() {
   return (
-    <main className="page-shell">
-      <header className="page-header">
-        <p className="eyebrow">Selected work</p>
-        <h1>Verify the work, not just the person.</h1>
+    <>
+      <nav className="primary-nav" aria-label="Primary">
+        <a className="brand" href="#top" aria-label="Portfolio home">
+          Portfolio
+        </a>
+        <a className="nav-link" href="#tree">
+          Tree
+        </a>
+        <a className="nav-link" href="#work">
+          Work
+        </a>
+      </nav>
+
+      <header className="hero" id="top">
+        <h1 className="hero-title">Portfolio</h1>
+        <section className="legend" aria-label="Project age legend">
+          {tiers.map((tier) => (
+            <span className="legend-item" key={tier.className}>
+              <i className={tier.className} aria-hidden="true" />
+              {tier.label}
+            </span>
+          ))}
+        </section>
       </header>
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Projects and experience</h2>
-        <BranchList nodes={nodes} edges={edges} />
-      </section>
-    </main>
+
+      <main className="page-shell" id="tree">
+        <section aria-labelledby="work-heading" id="work">
+          <h2 className="section-heading" id="work-heading">
+            Selected work
+          </h2>
+          <BranchList nodes={nodes} edges={edges} />
+        </section>
+      </main>
+    </>
   );
 }
