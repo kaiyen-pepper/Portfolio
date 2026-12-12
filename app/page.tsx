@@ -1,5 +1,6 @@
 import { BranchList } from "@/components/BranchList";
 import { edges, nodes } from "@/lib/public-content";
+import { OWNER_NAME } from "@/lib/site-config";
 
 const tiers = [
   { className: "legend-canopy", label: "Last 12 months" },
@@ -11,8 +12,8 @@ export default function HomePage() {
   return (
     <>
       <nav className="primary-nav" aria-label="Primary">
-        <a className="brand" href="#top" aria-label="Portfolio home">
-          Portfolio
+        <a className="brand" href="#top" aria-label={`${OWNER_NAME} home`}>
+          {OWNER_NAME}
         </a>
         <a className="nav-link" href="#tree">
           Tree
@@ -23,7 +24,7 @@ export default function HomePage() {
       </nav>
 
       <header className="hero" id="top">
-        <h1 className="hero-title">Portfolio</h1>
+        <h1 className="hero-title">{OWNER_NAME}</h1>
         <section className="legend" aria-label="Project age legend">
           {tiers.map((tier) => (
             <span className="legend-item" key={tier.className}>
