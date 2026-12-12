@@ -67,20 +67,21 @@ export function DetailDialog({
             <dd>{statusLabel(node.status)}</dd>
             <dt>Result</dt>
             <dd>{node.result}</dd>
-            <dt>Source</dt>
-            <dd>{node.source}</dd>
           </dl>
           {relationships.length > 0 ? (
             <div className="relationship-explanation" aria-label="Approved relationships">
               {relationships.map((relationship) => <p key={relationship}>{relationship}</p>)}
             </div>
           ) : null}
-          <div className="detail-links">
-            <a href={`/case-studies/${node.id}`}>Read case study</a>
-            {node.links?.filter((link) => link.visibility === "public").map((link) => (
-              <a href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-            ))}
-          </div>
+          {node.links?.some((link) => link.visibility === "public") ? (
+            <div className="detail-links">
+              {node.links
+                .filter((link) => link.visibility === "public")
+                .map((link) => (
+                  <a href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+                ))}
+            </div>
+          ) : null}
           <button className="dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
             Close
           </button>
