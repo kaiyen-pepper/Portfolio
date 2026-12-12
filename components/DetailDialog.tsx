@@ -1,15 +1,35 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "@/components/Tree.module.css";
-import type { PositionedNode } from "@/lib/tree-layout";
+import type { PublicEdge, PublicNode } from "@/lib/public-content";
 
-function statusLabel(status: PositionedNode["status"]): string {
+function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
-export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null; onDismiss: () => void }) {
+function relationshipDescriptions(node: PublicNode, edges: PublicEdge[], nodes: PublicNode[]): string[] {
+  return edges.flatMap((edge) => {
+    if (edge.from !== node.id && edge.to !== node.id) return [];
+    const from = nodes.find((candidate) => candidate.id === edge.from);
+    const to = nodes.find((candidate) => candidate.id === edge.to);
+    if (!from || !to) return [];
+    return [`${from.title} → ${to.title} · ${edge.label}`];
+  });
+}
+
+export function DetailDialog({
+  node,
+  nodes,
+  edges,
+  onDismiss,
+}: {
+  node: PublicNode | null;
+  nodes: PublicNode[];
+  edges: PublicEdge[];
+  onDismiss: () => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const relationships = node ? relationshipDescriptions(node, edges, nodes) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -20,36 +40,52 @@ export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null;
 
   return (
     <dialog
-      aria-labelledby="tree-detail-title"
-      className={styles.treeDialog}
-      onCancel={(event) => {
-        event.preventDefault();
-        onDismiss();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onDismiss();
-      }}
-      onClose={onDismiss}
       ref={dialogRef}
+      className="detail-dialog"
+      aria-labelledby="detail-title"
+      onClose={onDismiss}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
+      }}
     >
-      {node && (
+      {node ? (
         <>
-          <p className={styles.branchBadge}>{node.branch}</p>
-          <h2 id="tree-detail-title">{node.title}</h2>
-          <p>{node.one_line}</p>
-          <dl className={styles.dialogFacts}>
-            <dt>Date</dt><dd>{node.dateRange}</dd>
-            <dt>Status</dt><dd>{statusLabel(node.status)}</dd>
-            <dt>Result</dt><dd>{node.result}</dd>
-            <dt>Source</dt><dd>{node.source}</dd>
+          <p className="detail-category">{node.category}</p>
+          <h2 id="detail-title" className="detail-title">{node.title}</h2>
+          <p className="detail-description">{node.one_line}</p>
+          <div className="detail-illustration" aria-hidden="true">
+            <svg viewBox="0 0 240 140" focusable="false">
+              <path d="M120 20 88 86h64L120 20Zm-44 58-26 46h56L76 78Zm88 0-26 46h56l-30-46Z" fill="var(--color-tree-leaf)" />
+              <path d="M112 84h16v48h-16z" fill="var(--color-tree-trunk)" />
+              <path d="M54 132h132" stroke="var(--color-rust)" strokeWidth="4" />
+            </svg>
+          </div>
+          <dl className="detail-facts">
+            <dt>Date</dt>
+            <dd>{node.dates}</dd>
+            <dt>Status</dt>
+            <dd>{statusLabel(node.status)}</dd>
+            <dt>Result</dt>
+            <dd>{node.result}</dd>
+            <dt>Source</dt>
+            <dd>{node.source}</dd>
           </dl>
-          <p><a href={`/case-studies/${node.id}`}>Read case study</a></p>
-          {node.links?.filter((link) => link.visibility === "public").map((link) => (
-            <p key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></p>
-          ))}
-          <button className={styles.dialogClose} onClick={onDismiss} type="button">Close</button>
+          {relationships.length > 0 ? (
+            <div className="relationship-explanation" aria-label="Approved relationships">
+              {relationships.map((relationship) => <p key={relationship}>{relationship}</p>)}
+            </div>
+          ) : null}
+          <div className="detail-links">
+            <a href={`/case-studies/${node.id}`}>Read case study</a>
+            {node.links?.filter((link) => link.visibility === "public").map((link) => (
+              <a href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+            ))}
+          </div>
+          <button className="dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
+            Close
+          </button>
         </>
-      )}
+      ) : null}
     </dialog>
   );
 }
