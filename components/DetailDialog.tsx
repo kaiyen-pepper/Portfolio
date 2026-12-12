@@ -50,15 +50,41 @@ export function DetailDialog({
     >
       {node ? (
         <>
-          <p className={styles.branchBadge}>{node.branch}</p>
-          <h2 id="tree-detail-title">{node.title}</h2>
-          <p>{node.one_line}</p>
-          <dl className={styles.dialogFacts}>
-            <dt>Date</dt><dd>{node.dateRange}</dd>
-            <dt>Status</dt><dd>{statusLabel(node.status)}</dd>
-            <dt>Result</dt><dd>{node.result}</dd>
+          <p className="detail-category">{node.category}</p>
+          <h2 id="detail-title" className="detail-title">{node.title}</h2>
+          <p className="detail-description">{node.one_line}</p>
+          <div className="detail-illustration" aria-hidden="true">
+            <svg viewBox="0 0 240 140" focusable="false">
+              <path d="M120 20 88 86h64L120 20Zm-44 58-26 46h56L76 78Zm88 0-26 46h56l-30-46Z" fill="var(--color-tree-leaf)" />
+              <path d="M112 84h16v48h-16z" fill="var(--color-tree-trunk)" />
+              <path d="M54 132h132" stroke="var(--color-rust)" strokeWidth="4" />
+            </svg>
+          </div>
+          <dl className="detail-facts">
+            <dt>Date</dt>
+            <dd>{node.dates}</dd>
+            <dt>Status</dt>
+            <dd>{statusLabel(node.status)}</dd>
+            <dt>Result</dt>
+            <dd>{node.result}</dd>
           </dl>
-          <button className={styles.dialogClose} onClick={onDismiss} type="button">Close</button>
+          {relationships.length > 0 ? (
+            <div className="relationship-explanation" aria-label="Approved relationships">
+              {relationships.map((relationship) => <p key={relationship}>{relationship}</p>)}
+            </div>
+          ) : null}
+          {node.links?.some((link) => link.visibility === "public") ? (
+            <div className="detail-links">
+              {node.links
+                .filter((link) => link.visibility === "public")
+                .map((link) => (
+                  <a href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+                ))}
+            </div>
+          ) : null}
+          <button className="dialog-close" type="button" onClick={() => dialogRef.current?.close()}>
+            Close
+          </button>
         </>
       ) : null}
     </dialog>
