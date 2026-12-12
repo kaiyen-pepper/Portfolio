@@ -11,6 +11,8 @@ export interface PublicNode {
   id: string;
   title: string;
   one_line: string;
+  category: string;
+  dates: string;
   status: "shipped" | "in-development" | "planned";
   result: number | "pending";
   source: string;

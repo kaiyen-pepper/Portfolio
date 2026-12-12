@@ -1,15 +1,35 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "@/components/Tree.module.css";
-import type { PositionedNode } from "@/lib/tree-layout";
+import type { PublicEdge, PublicNode } from "@/lib/public-content";
 
-function statusLabel(status: PositionedNode["status"]): string {
+function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
 }
 
-export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null; onDismiss: () => void }) {
+function relationshipDescriptions(node: PublicNode, edges: PublicEdge[], nodes: PublicNode[]): string[] {
+  return edges.flatMap((edge) => {
+    if (edge.from !== node.id && edge.to !== node.id) return [];
+    const from = nodes.find((candidate) => candidate.id === edge.from);
+    const to = nodes.find((candidate) => candidate.id === edge.to);
+    if (!from || !to) return [];
+    return [`${from.title} → ${to.title} · ${edge.label}`];
+  });
+}
+
+export function DetailDialog({
+  node,
+  nodes,
+  edges,
+  onDismiss,
+}: {
+  node: PublicNode | null;
+  nodes: PublicNode[];
+  edges: PublicEdge[];
+  onDismiss: () => void;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const relationships = node ? relationshipDescriptions(node, edges, nodes) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -20,19 +40,15 @@ export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null;
 
   return (
     <dialog
-      aria-labelledby="tree-detail-title"
-      className={styles.treeDialog}
-      onCancel={(event) => {
-        event.preventDefault();
-        onDismiss();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) onDismiss();
-      }}
-      onClose={onDismiss}
       ref={dialogRef}
+      className="detail-dialog"
+      aria-labelledby="detail-title"
+      onClose={onDismiss}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialogRef.current?.close();
+      }}
     >
-      {node && (
+      {node ? (
         <>
           <p className={styles.branchBadge}>{node.branch}</p>
           <h2 id="tree-detail-title">{node.title}</h2>
@@ -44,7 +60,7 @@ export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null;
           </dl>
           <button className={styles.dialogClose} onClick={onDismiss} type="button">Close</button>
         </>
-      )}
+      ) : null}
     </dialog>
   );
 }

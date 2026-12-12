@@ -1,77 +1,60 @@
-import presentationJson from "@/content/presentation.json";
-import type { PublicEdge, PublicNode } from "@/lib/public-content";
+import type { PublicNode } from "@/lib/public-content";
 
-export type TreeTier = "canopy" | "mid" | "trunk";
-export type TreeSide = "left" | "right";
+export type TreePlacement = "canopy-left" | "canopy-right" | "mid-left" | "mid-right" | "trunk-left";
+export type ProjectTier = "canopy" | "mid" | "trunk";
 
-export interface NodePresentation {
-  nodeId: string;
-  branch: string;
-  dateRange: string;
-  tier: TreeTier;
-  parentNodeId: string | null;
-  side: TreeSide;
-  order: number;
+const projectOrder = [
+  "adaptive-calendar-scheduler",
+  "claude-101-and-ai-fluency-certifications",
+  "meal-prep",
+  "missa-cybersecurity-awareness-fair-csaf",
+  "missa-events-director",
+];
+
+const treePlacements: Record<string, TreePlacement> = {
+  "adaptive-calendar-scheduler": "canopy-left",
+  "claude-101-and-ai-fluency-certifications": "canopy-right",
+  "missa-cybersecurity-awareness-fair-csaf": "mid-left",
+  "meal-prep": "mid-right",
+  "missa-events-director": "trunk-left",
+};
+
+const monthNumbers: Record<string, number> = {
+  Jan: 0,
+  Feb: 1,
+  Mar: 2,
+  Apr: 3,
+  May: 4,
+  Jun: 5,
+  Jul: 6,
+  Aug: 7,
+  Sep: 8,
+  Oct: 9,
+  Nov: 10,
+  Dec: 11,
+};
+
+export function orderPortfolioNodes(nodes: PublicNode[]): PublicNode[] {
+  return [...nodes].sort((first, second) => {
+    const firstIndex = projectOrder.indexOf(first.id);
+    const secondIndex = projectOrder.indexOf(second.id);
+    return (firstIndex < 0 ? projectOrder.length : firstIndex) - (secondIndex < 0 ? projectOrder.length : secondIndex);
+  });
 }
 
-export type PositionedNode = PublicNode & NodePresentation;
-
-const presentation = presentationJson as NodePresentation[];
-const tierOrder: Record<TreeTier, number> = { canopy: 0, mid: 1, trunk: 2 };
-
-export function getTreeNodes(nodes: PublicNode[]): PositionedNode[] {
-  const byId = new Map(presentation.map((item) => [item.nodeId, item]));
-  return nodes
-    .map((node) => {
-      const placement = byId.get(node.id);
-      if (!placement) throw new Error(`Missing approved tree placement for node "${node.id}".`);
-      return { ...node, ...placement };
-    })
-    .sort((a, b) => tierOrder[a.tier] - tierOrder[b.tier] || a.order - b.order);
+export function getTreePlacement(nodeId: string): TreePlacement | undefined {
+  return treePlacements[nodeId];
 }
 
-export function getApprovedNodeEdges(edges: PublicEdge[]): PublicEdge[] {
-  return edges.filter((edge) => edge.approved === "yes");
-}
+export function getProjectTier(dates: string, now = new Date()): ProjectTier {
+  const match = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:–(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))?\s+(\d{4})/.exec(dates);
+  if (!match) return "trunk";
 
-export function getHighlightedNodeIds(
-  selectedId: string | null,
-  nodes: PositionedNode[],
-  edges: PublicEdge[],
-): Set<string> {
-  const highlighted = new Set<string>();
-  if (!selectedId) return highlighted;
-  highlighted.add(selectedId);
-  let current = nodes.find((node) => node.id === selectedId);
-  while (current?.parentNodeId) {
-    highlighted.add(current.parentNodeId);
-    current = nodes.find((node) => node.id === current?.parentNodeId);
-  }
-  let changed = true;
-  while (changed) {
-    changed = false;
-    for (const node of nodes) {
-      if (!node.parentNodeId) continue;
-      if (highlighted.has(node.id) && !highlighted.has(node.parentNodeId)) {
-        highlighted.add(node.parentNodeId);
-        changed = true;
-      }
-      if (highlighted.has(node.parentNodeId) && !highlighted.has(node.id)) {
-        highlighted.add(node.id);
-        changed = true;
-      }
-    }
-    for (const edge of edges) {
-      if (edge.approved !== "yes") continue;
-      if (highlighted.has(edge.from) && !highlighted.has(edge.to)) {
-        highlighted.add(edge.to);
-        changed = true;
-      }
-      if (highlighted.has(edge.to) && !highlighted.has(edge.from)) {
-        highlighted.add(edge.from);
-        changed = true;
-      }
-    }
-  }
-  return highlighted;
+  const projectMonth = Number(match[2]) * 12 + monthNumbers[match[1]];
+  const currentMonth = now.getFullYear() * 12 + now.getMonth();
+  const ageInMonths = currentMonth - projectMonth;
+
+  if (ageInMonths < 12) return "canopy";
+  if (ageInMonths < 24) return "mid";
+  return "trunk";
 }
