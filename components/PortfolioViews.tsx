@@ -6,6 +6,7 @@ import { DetailDialog } from "@/components/DetailDialog";
 import { TreeView } from "@/components/TreeView";
 import { WorkView } from "@/components/WorkView";
 import type { PublicEdge, PublicNode } from "@/lib/public-content";
+import { OWNER_NAME } from "@/lib/site-config";
 
 function highlightedBranch(nodeId: string | null, edges: PublicEdge[]): ReadonlySet<string> {
   if (!nodeId) return new Set();
@@ -49,7 +50,7 @@ export function PortfolioViews({ nodes, edges, children }: { nodes: PublicNode[]
   return (
     <>
       <nav className="primary-nav" aria-label="Primary">
-        <a className="brand" href="#top" aria-label="Portfolio home">Portfolio</a>
+        <a className="brand" href="#top" aria-label="Portfolio home">{OWNER_NAME}</a>
         <button type="button" className="view-tab" aria-pressed={view === "tree"} onClick={() => setView("tree")}>
           Tree
         </button>
