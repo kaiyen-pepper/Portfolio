@@ -1,6 +1,7 @@
 import { PortfolioViews } from "@/components/PortfolioViews";
 import { PortfolioProof } from "@/components/PortfolioProof";
 import { edges, nodes } from "@/lib/public-content";
+import { OWNER_NAME } from "@/lib/site-config";
 import { orderPortfolioNodes } from "@/lib/tree-layout";
 
 const displayedNodes = orderPortfolioNodes(nodes);
@@ -16,7 +17,7 @@ export default function HomePage() {
   return (
     <PortfolioViews nodes={displayedNodes} edges={edges}>
       <header className="hero" id="top">
-        <h1 className="hero-title">Portfolio</h1>
+        <h1 className="hero-title">{OWNER_NAME}</h1>
         <p className="hero-lead">Software Engineer. Verify the work, not just the person.</p>
         <PortfolioProof certifications={certificationLinks} />
         <section className="legend" aria-label="Project age legend">
