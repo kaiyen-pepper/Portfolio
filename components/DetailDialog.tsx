@@ -41,12 +41,7 @@ export function DetailDialog({ node, onDismiss }: { node: PositionedNode | null;
             <dt>Date</dt><dd>{node.dateRange}</dd>
             <dt>Status</dt><dd>{statusLabel(node.status)}</dd>
             <dt>Result</dt><dd>{node.result}</dd>
-            <dt>Source</dt><dd>{node.source}</dd>
           </dl>
-          <p><a href={`/case-studies/${node.id}`}>Read case study</a></p>
-          {node.links?.filter((link) => link.visibility === "public").map((link) => (
-            <p key={link.url}><a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></p>
-          ))}
           <button className={styles.dialogClose} onClick={onDismiss} type="button">Close</button>
         </>
       )}
