@@ -175,6 +175,7 @@ h4 {
 .certification-menu summary {
   display: flex;
   list-style: none;
+  box-sizing: border-box;
 }
 
 .certification-menu summary::-webkit-details-marker {
