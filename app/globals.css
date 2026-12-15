@@ -529,10 +529,17 @@ h4 {
   height: 120px;
 }
 
-.detail-media { display: grid; gap: 1rem; margin: 1rem 0; }
-.detail-media img { max-height: 70vh; object-fit: contain; }
-.detail-media video { width: 100%; height: auto; border-radius: 0.5rem; }
-.detail-media figcaption { font-size: 0.875rem; margin-top: 0.25rem; }
+.carousel { margin: 1rem 0; }
+.carousel__viewport { overflow: hidden; }
+.carousel__container { display: flex; }
+.carousel__slide { flex: 0 0 100%; min-width: 0; }
+.carousel img { max-height: 70vh; width: 100%; object-fit: contain; }
+.carousel video { width: 100%; height: auto; border-radius: 0.5rem; }
+.carousel figcaption { font-size: 0.875rem; margin-top: 0.25rem; }
+.carousel__controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; margin-top: 0.5rem;
+}
 
 .detail-facts {
   display: grid;

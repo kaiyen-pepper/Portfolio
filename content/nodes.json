@@ -130,6 +130,18 @@
         "label": "AI Fluency verification",
         "visibility": "public"
       }
+    ],
+    "images": [
+      {
+        "src": "/images/claude-101-and-ai-fluency-certifications/claude-101-cert.png",
+        "alt": "Claude 101 certification badge.",
+        "caption": "Claude 101 certification badge."
+      },
+      {
+        "src": "/images/claude-101-and-ai-fluency-certifications/ai-fluency-cert.png",
+        "alt": "AI Fluency certification badge.",
+        "caption": "AI Fluency certification badge."
+      }
     ]
   }
 ]
