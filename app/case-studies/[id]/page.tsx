@@ -34,7 +34,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
       <section className="case-summary" aria-label="At a glance">
         {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         <p className="node-meta"><span>{node.status === "in-development" ? "In development" : node.status === "shipped" ? "Shipped" : "Planned"}</span><span>Result: {node.result}</span></p>
-        <p className="node-source">Source: {node.source}</p>
         {node.links?.filter((link) => link.visibility === "public").map((link) => <a className="evidence-link" href={link.url} key={link.url} target="_blank" rel="noreferrer">{link.label}</a>)}
       </section>
       <RelationshipList node={node} edges={edges} nodes={nodes} basePath="/" />

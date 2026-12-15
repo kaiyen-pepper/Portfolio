@@ -14,8 +14,7 @@ export interface PublicNode {
   category: string;
   dates: string;
   status: "shipped" | "in-development" | "planned";
-  result: number | "pending";
-  source: string;
+  result: number | string;
   links?: PublicLink[];
 }
 

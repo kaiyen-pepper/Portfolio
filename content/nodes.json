@@ -6,8 +6,7 @@
     "category": "AI Product",
     "dates": "Aug 2026–present",
     "status": "in-development",
-    "result": "pending",
-    "source": "Resume · Adaptive Calendar Scheduler; portfolio positioning statement."
+    "result": "pending"
   },
   {
     "id": "missa-events-director",
@@ -16,8 +15,7 @@
     "category": "MISSA Leadership",
     "dates": "Mar 2024–Apr 2025",
     "status": "shipped",
-    "result": "$11k",
-    "source": "User statement."
+    "result": "$11k"
   },
   {
     "id": "missa-cybersecurity-awareness-fair-csaf",
@@ -26,8 +24,7 @@
     "category": "MISSA Leadership",
     "dates": "Aug–Oct 2024",
     "status": "shipped",
-    "result": 10,
-    "source": "User statement and Leadership resume."
+    "result": 10
   },
   {
     "id": "meal-prep",
@@ -36,8 +33,7 @@
     "category": "AI Product",
     "dates": "Oct–Nov 2026",
     "status": "shipped",
-    "result": "pending",
-    "source": "User statement and Google AI Studio project.",
+    "result": "shipped",
     "links": [
       {
         "url": "https://ai.studio/apps/7e8fa353-6548-4b63-b3bd-6a3f0aa073c9?fullscreenApplet=true",
@@ -58,8 +54,7 @@
     "category": "AI Software",
     "dates": "Nov–Dec 2026",
     "status": "shipped",
-    "result": "pending",
-    "source": "User statement and provided certification objectives.",
+    "result": "shipped" ,
     "links": [
       {
         "url": "https://academy.claude.com/verify/5d68e0dff3260e072eef5f13ecbd9475",

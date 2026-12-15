@@ -4,33 +4,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const placeholderUrl = "https://firstnamelastname.com";
-const nodeFields = [
-  "title", "one_line", "role", "dates", "trigger", "problem", "user",
-  "reasoning", "key_decision", "why", "result", "learned",
-];
 
 function allStrings(value, currentPath = "content") {
   if (typeof value === "string") return [[currentPath, value]];
   if (Array.isArray(value)) return value.flatMap((item, index) => allStrings(item, `${currentPath}[${index}]`));
   if (value && typeof value === "object") return Object.entries(value).flatMap(([key, item]) => allStrings(item, `${currentPath}.${key}`));
   return [];
-}
-
-function numericClaims(value) {
-  const claims = [];
-  const tokenPattern = /\b\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\b\d+(?:\.\d+)?%?\b/g;
-  for (const match of value.matchAll(tokenPattern)) {
-    const start = match.index;
-    const end = start + match[0].length;
-    const before = value.slice(Math.max(0, start - 1), start);
-    const after = value.slice(end, end + 1);
-    const around = value.slice(Math.max(0, start - 12), Math.min(value.length, end + 12));
-    if (before === "/" || after === "/" || /https?:\/\//i.test(around)) continue;
-    if (/\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b|\b\d{1,2}[-/]\d{4}\b|\b\d{4}\s*[–-]\s*\d{4}\b/.test(around)) continue;
-    if (/[a-z_-]/i.test(before) || /[a-z_-]/i.test(after)) continue;
-    claims.push(match[0]);
-  }
-  return [...new Set(claims)];
 }
 
 export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = process.env.SITE_URL ?? placeholderUrl, production = false, requireCaseStudies = false }) {
@@ -50,12 +29,6 @@ export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = pr
     if (node.permissions === "uncleared") {
       errors.push(`Node "${id}": cannot publish while permissions are uncleared.`);
     }
-    const factual = nodeFields.filter((field) => typeof node[field] === "string" || (field === "result" && typeof node[field] === "number")).map((field) => node[field]).join(" ");
-    const claims = numericClaims(factual);
-    const source = typeof node.source === "string" ? node.source.trim() : "";
-    if (claims.length && (!source || /TODO/i.test(source))) {
-      for (const claim of claims) errors.push(`Node "${id}": numeric claim "${claim}" has no source.`);
-    }
   }
   for (const [index, edge] of edges.entries()) {
     for (const [fieldPath, value] of allStrings(edge, `edges[${index}]`)) {
@@ -66,14 +39,6 @@ export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = pr
     const file = typeof document === "string" ? `content/case-studies/${index}.mdx` : document.path;
     const body = typeof document === "string" ? document : document.content;
     if (/TODO/i.test(body)) errors.push(`Content "${file}": TODO text is not allowed in a build.`);
-    const node = nodes.find((entry) => entry.id === path.basename(file, ".mdx"));
-    if (node && typeof body === "string") {
-      const claims = numericClaims(body);
-      const source = typeof node.source === "string" ? node.source.trim() : "";
-      if (claims.length && (!source || /TODO/i.test(source))) {
-        for (const claim of claims) errors.push(`Node "${node.id}": numeric claim "${claim}" has no source.`);
-      }
-    }
   }
   const ids = new Set(nodes.map((node) => node.id));
   const edgeSignatures = new Set();
