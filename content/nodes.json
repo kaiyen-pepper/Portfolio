@@ -6,7 +6,19 @@
     "category": "AI Product",
     "dates": "Aug 2026–present",
     "status": "in-development",
-    "result": "pending"
+    "result": "pending",
+    "images": [
+      {
+        "src": "/images/adaptive-calendar-scheduler/llm-flow.png",
+        "alt": "Diagram of the Adaptive Calendar Scheduler's high-level system architecture, showing the path from a natural-language request to a proposed rescheduling plan.",
+        "caption": "High-level architecture (AI-generated diagram)."
+      },
+      {
+        "src": "/images/adaptive-calendar-scheduler/deterministic-scheduling-pipeline.png",
+        "alt": "Diagram of the scheduler's deterministic pipeline, showing how constraint checks are applied to a proposed schedule change.",
+        "caption": "The deterministic stage: code, not the model, enforces scheduling constraints (AI-generated diagram)."
+      }
+    ]
   },
   {
     "id": "missa-events-director",
@@ -15,7 +27,19 @@
     "category": "MISSA Leadership",
     "dates": "Mar 2024–Apr 2025",
     "status": "shipped",
-    "result": "$11k"
+    "result": "$11k fundraised for Alumni Reunion",
+    "images": [
+      {
+        "src": "/images/missa-events-director/alumni-reunion-speech.jpg",
+        "alt": "The event organizer giving opening remarks at the Alumni Reunion, with a presentation displayed on a screen behind.",
+        "caption": "Opening the Alumni Reunion."
+      },
+      {
+        "src": "/images/missa-events-director/alumni-reunion-table.jpg",
+        "alt": "The event organizer talking with alumni guests at a table, with other guests seated in the background.",
+        "caption": "Talking with alumni guests during the reunion."
+      }
+    ]
   },
   {
     "id": "missa-cybersecurity-awareness-fair-csaf",
@@ -24,7 +48,39 @@
     "category": "MISSA Leadership",
     "dates": "Aug–Oct 2024",
     "status": "shipped",
-    "result": 10
+    "result": "College of Business Most Innovative Award 2025",
+    "images": [
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/awareness-title.webp",
+        "alt": "Title slide for the awareness training session.",
+        "caption": "Title slide, awareness training demo."
+      },
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/awareness-description.webp",
+        "alt": "Slide with a one-line description of the social engineering awareness training session.",
+        "caption": "What the awareness training covers, as shown in our booth slideshow."
+      },
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/social-engineering-title.webp",
+        "alt": "Title slide for the introduction to social engineering presentation.",
+        "caption": "Title slide, social engineering presentation."
+      },
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/social-engineering-description.webp",
+        "alt": "Slide with a one-line description of the introduction to social engineering presentation.",
+        "caption": "What the presentation covers, as shown in our booth slideshow."
+      },
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/wheres-vvaldo-title.webp",
+        "alt": "Title slide for Where's Vvaldo, a hands-on OSINT challenge.",
+        "caption": "Title slide, the OSINT challenge."
+      },
+      {
+        "src": "/images/missa-cybersecurity-awareness-fair-csaf/wheres-vvaldo-description.webp",
+        "alt": "Slide with a one-line description of the challenge: use open-source clues to unlock a fictional person's fake bank credentials.",
+        "caption": "How the OSINT challenge works, as shown in our booth slideshow."
+      }
+    ]
   },
   {
     "id": "meal-prep",
@@ -33,7 +89,7 @@
     "category": "AI Product",
     "dates": "Oct–Nov 2026",
     "status": "shipped",
-    "result": "shipped",
+    "result": "Full pipeline with YouTube scraping, ingredient extraction, pantry tracking, and shopping list scaling",
     "links": [
       {
         "url": "https://ai.studio/apps/7e8fa353-6548-4b63-b3bd-6a3f0aa073c9?fullscreenApplet=true",
@@ -45,6 +101,14 @@
         "label": "Source code",
         "visibility": "public"
       }
+    ],
+    "videos": [
+      {
+        "src": "/images/meal-prep/demo-app.mp4",
+        "poster": "/images/meal-prep/demo-poster.png",
+        "alt": "Screen recording of the Meal Prep app turning a recipe into a shopping list",
+        "caption": "Walkthrough: paste a recipe, see the scaled shopping list"
+      }
     ]
   },
   {
@@ -54,7 +118,7 @@
     "category": "AI Software",
     "dates": "Nov–Dec 2026",
     "status": "shipped",
-    "result": "shipped" ,
+    "result": "Full certification completion with knowledge of AI Fluency, prompting, evaluation, and responsible use.",
     "links": [
       {
         "url": "https://academy.claude.com/verify/5d68e0dff3260e072eef5f13ecbd9475",

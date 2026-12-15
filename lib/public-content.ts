@@ -16,6 +16,8 @@ export interface PublicNode {
   status: "shipped" | "in-development" | "planned";
   result: number | string;
   links?: PublicLink[];
+  images?: NodeImage[];
+  videos?: NodeVideo[];
 }
 
 export interface PublicEdge {
@@ -25,6 +27,19 @@ export interface PublicEdge {
   kind: "led_to" | "concept" | "parallel";
   label: string;
   approved: "yes";
+}
+
+export interface NodeImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface NodeVideo {
+  src: string;
+  poster?: string;
+  alt: string;
+  caption: string;
 }
 
 export const nodes = nodesJson as PublicNode[];

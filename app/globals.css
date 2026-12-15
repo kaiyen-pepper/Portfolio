@@ -529,6 +529,11 @@ h4 {
   height: 120px;
 }
 
+.detail-media { display: grid; gap: 1rem; margin: 1rem 0; }
+.detail-media img { max-height: 70vh; object-fit: contain; }
+.detail-media video { width: 100%; height: auto; border-radius: 0.5rem; }
+.detail-media figcaption { font-size: 0.875rem; margin-top: 0.25rem; }
+
 .detail-facts {
   display: grid;
   grid-template-columns: max-content 1fr;

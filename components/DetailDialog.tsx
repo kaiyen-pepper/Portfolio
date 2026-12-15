@@ -30,6 +30,7 @@ export function DetailDialog({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const relationships = node ? relationshipDescriptions(node, edges, nodes) : [];
+  const hasMedia = Boolean(node?.videos?.length || node?.images?.length);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -53,13 +54,38 @@ export function DetailDialog({
           <p className="detail-category">{node.category}</p>
           <h2 id="detail-title" className="detail-title">{node.title}</h2>
           <p className="detail-description">{node.one_line}</p>
-          <div className="detail-illustration" aria-hidden="true">
-            <svg viewBox="0 0 240 140" focusable="false">
-              <path d="M120 20 88 86h64L120 20Zm-44 58-26 46h56L76 78Zm88 0-26 46h56l-30-46Z" fill="var(--color-tree-leaf)" />
-              <path d="M112 84h16v48h-16z" fill="var(--color-tree-trunk)" />
-              <path d="M54 132h132" stroke="var(--color-rust)" strokeWidth="4" />
-            </svg>
-          </div>
+          {hasMedia ? (
+            <div className="detail-media">
+              {node?.videos?.map((video) => (
+                <figure key={video.src}>
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={video.poster}
+                    aria-label={video.alt}
+                  >
+                    <source src={video.src} type="video/mp4" />
+                  </video>
+                  <figcaption>{video.caption}</figcaption>
+                </figure>
+              ))}
+              {node?.images?.map((image) => (
+                <figure key={image.src}>
+                  <img src={image.src} alt={image.alt} loading="lazy" />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <div className="detail-illustration" aria-hidden="true">
+              <svg viewBox="0 0 240 140" focusable="false">
+                <path d="M120 20 88 86h64L120 20Zm-44 58-26 46h56L76 78Zm88 0-26 46h56l-30-46Z" fill="var(--color-tree-leaf)" />
+                <path d="M112 84h16v48h-16z" fill="var(--color-tree-trunk)" />
+                <path d="M54 132h132" stroke="var(--color-rust)" strokeWidth="4" />
+              </svg>
+            </div>
+          )}
           <dl className="detail-facts">
             <dt>Date</dt>
             <dd>{node.dates}</dd>

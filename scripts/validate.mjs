@@ -1,7 +1,9 @@
-import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readFile, readdir, stat } from "node:fs/promises";
 
+const MAX_IMAGE_BYTES = 800 * 1024;
+const MAX_VIDEO_BYTES = 15 * 1024 * 1024;
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const placeholderUrl = "https://firstnamelastname.com";
 
@@ -12,7 +14,7 @@ function allStrings(value, currentPath = "content") {
   return [];
 }
 
-export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = process.env.SITE_URL ?? placeholderUrl, production = false, requireCaseStudies = false }) {
+export function validateContent({ nodes = [], edges = [], mdx = [], fileSizes = null, siteUrl = process.env.SITE_URL ?? placeholderUrl, production = false, requireCaseStudies = false }) {
   const errors = [];
   const nodeIds = new Set();
   for (const [index, node] of nodes.entries()) {
@@ -28,6 +30,29 @@ export function validateContent({ nodes = [], edges = [], mdx = [], siteUrl = pr
     }
     if (node.permissions === "uncleared") {
       errors.push(`Node "${id}": cannot publish while permissions are uncleared.`);
+    }
+    const mediaGroups = [
+      ["images", node.images ?? [], ["src"], MAX_IMAGE_BYTES],
+      ["videos", node.videos ?? [], ["src", "poster"], MAX_VIDEO_BYTES],
+    ];
+    for (const [kind, items, fileKeys, maxBytes] of mediaGroups) {
+      for (const [i, item] of items.entries()) {
+        const label = `Node "${id}": ${kind}[${i}]`;
+        if (!item.alt?.trim()) errors.push(`${label}: alt text is empty.`);
+        if (!item.caption?.trim()) errors.push(`${label}: caption is empty.`);
+        for (const key of fileKeys) {
+          const src = item[key];
+          if (!src) { if (key === "src") errors.push(`${label}: src is missing.`); continue; }
+          if (!src.startsWith(`/images/${node.id}/`)) {
+            errors.push(`${label}: ${key} "${src}" must start with /images/${node.id}/.`);
+          }
+          if (fileSizes) {
+            const size = fileSizes[src];
+            if (size == null) errors.push(`${label}: file "${src}" does not exist in public/.`);
+            else if (key === "src" && size > maxBytes) errors.push(`${label}: file "${src}" is ${Math.round(size / 1024)} KB, over the limit.`);
+          }
+        }
+      }
     }
   }
   for (const [index, edge] of edges.entries()) {
@@ -78,12 +103,23 @@ async function loadProjectContent() {
   const siteUrl = process.env.SITE_URL ?? placeholderUrl;
   const mdx = [];
   const mdxDir = path.join(root, "content/case-studies");
+  const fileSizes = {};
+  for (const node of nodes) {
+    for (const item of [...(node.images ?? []), ...(node.videos ?? [])]) {
+      for (const key of ["src", "poster"]) {
+        const src = item[key];
+        if (!src) continue;
+        try { fileSizes[src] = (await stat(path.join(root, "public", src))).size; }
+        catch (error) { if (error.code !== "ENOENT") throw error; }
+      }
+    }
+  }
   try {
     for (const name of await readdir(mdxDir)) {
       if (name.endsWith(".mdx")) mdx.push({ path: `content/case-studies/${name}`, content: await readFile(path.join(mdxDir, name), "utf8") });
     }
   } catch (error) { if (error.code !== "ENOENT") throw error; }
-  return { nodes, edges, mdx, siteUrl };
+  return { nodes, edges, mdx, siteUrl, fileSizes };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
