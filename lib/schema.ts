@@ -45,7 +45,6 @@ export interface PortfolioNode {
   why: TodoString;
   result: NodeResult;
   learned: TodoString;
-  source: TodoString;
   links: PortfolioLink[];
   permissions: PermissionState | "TODO";
   /** Edge identifiers; the proposed convention is pending owner approval. */

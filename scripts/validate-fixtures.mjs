@@ -9,7 +9,6 @@ const fixtures = [
   ["blank-result.json", 1, 'Node "fake-node": result is blank or contains the [X] placeholder.'],
   ["todo-content.json", 1, "TODO text is not allowed in a build."],
   ["uncleared-permissions.json", 1, 'Node "fake-node": cannot publish while permissions are uncleared.'],
-  ["number-without-source.json", 1, 'Node "fake-node": numeric claim "42" has no source.'],
   ["missing-edge-node.json", 1, 'Edge "fake-edge": to node "absent-node" does not exist.'],
   ["placeholder-site-url.json", 1, "Production build: SITE_URL still uses the placeholder; configure the production domain."],
 ];
