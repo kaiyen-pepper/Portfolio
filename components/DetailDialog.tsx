@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { PublicEdge, PublicNode } from "@/lib/public-content";
+import { MediaCarousel } from "./MediaCarousel";
 
 function statusLabel(status: PublicNode["status"]): string {
   return status === "in-development" ? "In development" : status === "shipped" ? "Shipped" : "Planned";
@@ -55,28 +56,7 @@ export function DetailDialog({
           <h2 id="detail-title" className="detail-title">{node.title}</h2>
           <p className="detail-description">{node.one_line}</p>
           {hasMedia ? (
-            <div className="detail-media">
-              {node?.videos?.map((video) => (
-                <figure key={video.src}>
-                  <video
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={video.poster}
-                    aria-label={video.alt}
-                  >
-                    <source src={video.src} type="video/mp4" />
-                  </video>
-                  <figcaption>{video.caption}</figcaption>
-                </figure>
-              ))}
-              {node?.images?.map((image) => (
-                <figure key={image.src}>
-                  <img src={image.src} alt={image.alt} loading="lazy" />
-                  <figcaption>{image.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <MediaCarousel key={node.id} videos={node.videos} images={node.images} />
           ) : (
             <div className="detail-illustration" aria-hidden="true">
               <svg viewBox="0 0 240 140" focusable="false">
