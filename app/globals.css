@@ -256,6 +256,7 @@ h4 {
   position: relative;
   isolation: isolate;
   width: 100%;
+  min-height: 2000px;
   max-width: 1280px;
   margin-inline: auto;
 }
@@ -270,30 +271,18 @@ h4 {
   pointer-events: none;
 }
 
-.tree-limbs path,
-.tree-bark path,
-.tree-roots path {
-  fill: none;
-  stroke: var(--color-tree-trunk);
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.tree-backdrop {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: -2;
 }
-
-.tree-limbs path {
-  stroke-width: 16px;
-}
-
-.tree-trunk-art {
-  fill: var(--color-tree-trunk);
-}
-
-.tree-bark path {
-  stroke-width: 3px;
-}
-
-.tree-roots path {
-  stroke-width: 10px;
-}
+.tree-backdrop img { display: block; width: 100%; }
+.tree-backdrop__canopy { flex: none; aspect-ratio: 1200 / 700; height: auto; }
+.tree-backdrop__trunk { flex: 1 1 0; height: 0; min-height: 0; object-fit: fill; margin-block: -1px; }
+.tree-backdrop__roots { flex: none; aspect-ratio: 1200 / 300; height: auto; }
 
 .tree-stub,
 .tree-relationship {
